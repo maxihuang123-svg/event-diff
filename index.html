@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare two event lists in your browser. See new listings, changed dates and duplicates without uploading a calendar."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Event Diff — compare two calendars</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="event-diff.js" defer></script>
+    <script src="example.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icon.svg" width="32" height="32" alt="" />Event Diff</div>
+      <a href="https://github.com/maxihuang123-svg/event-diff">GitHub ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>What changed?</h1>
+          <p>Compare new listings with your calendar. Both files stay in this browser.</p>
+        </div>
+        <button id="open" class="primary">Compare my files</button>
+      </div>
+      <section aria-label="Current comparison" id="sources">
+        <span id="label">Example</span><strong id="current"></strong><span aria-hidden="true">+</span
+        ><strong id="incoming"></strong><button id="reset" hidden>Load example</button>
+      </section>
+      <div class="toolbar">
+        <div role="group" id="filters" aria-label="Show listings">
+          <button data-filter="all">All <span></span></button
+          ><button data-filter="new">New <span></span></button
+          ><button data-filter="review">Review <span></span></button
+          ><button data-filter="duplicate">Duplicates <span></span></button>
+        </div>
+        <button id="export" title="Save comparison as JSON">Export JSON ↓</button>
+      </div>
+      <p class="sr" id="result" aria-live="polite"></p>
+      <section id="rows" aria-label="Listing comparisons"></section>
+      <footer>
+        <span id="zoneLabel"></span><span>Open a listing to see its source and match.</span>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="heading">
+      <form id="form">
+        <div class="dialog-title">
+          <h2 id="heading">Compare my files</h2>
+          <button type="button" class="close" aria-label="Close">×</button>
+        </div>
+        <p>
+          Choose two JSON arrays. Each event needs a title, link and start date. Use a UTC offset for
+          timed events.
+        </p>
+        <details>
+          <summary>Example format</summary>
+          <pre>
+[{
+  "title": "Print lab",
+  "link": "https://example.org/lab",
+  "start": "2027-03-26T17:00:00Z",
+  "place": "Studio 2"
+}]</pre
+          >
+        </details>
+        <label
+          >My calendar<input required type="file" id="left" accept=".json,application/json"
+        /></label>
+        <label
+          >Incoming listings<input required type="file" id="right" accept=".json,application/json"
+        /></label>
+        <label
+          >Time zone for matching days<input
+            required
+            id="zone"
+            value="Europe/Berlin"
+            placeholder="Europe/Berlin"
+            dir="ltr"
+        /></label>
+        <div id="error" role="alert"></div>
+        <button class="primary" type="submit">Compare files</button>
+      </form>
+    </dialog>
+  </body>
+</html>

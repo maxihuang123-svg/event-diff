@@ -1,0 +1,15 @@
+{
+  "name": "event-diff",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Compare a JSON event feed with a handpicked calendar, offline.",
+  "main": "event-diff.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.cjs --demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

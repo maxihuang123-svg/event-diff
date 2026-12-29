@@ -1,0 +1,4 @@
+node_modules/
+input/
+out/
+.DS_Store
